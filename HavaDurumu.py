@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 url="https://api.openweathermap.org/data/2.5/weather"
-api_key=os.getenv("API_KEY") # API key'i güvenli dosyadan .env'den çekiyoruz
+api_key=os.getenv("API_KEY") 
 iconUrl="https://openweathermap.org/img/wn/{}@2x.png"
 
 def getWeather(city):
@@ -64,7 +64,7 @@ def main():
             print("Resim yüklenirken bir sorun oluştu:", e)
     else:
         messagebox.showerror("Hata", "Şehir bulanamadı veya internet bağlantısı yok.")
-        # Hata durumunda ekrandaki eski verileri temizle
+        #Ekrandaki eski verileri temizle
         locationLabel["text"]=""
         tempLabel['text']=""
         conditionLabel['text']=""
@@ -76,13 +76,13 @@ app=Tk()
 
 app.geometry("350x550")
 app.title("🌤️ HAVA DURUMU")
-app.configure(bg="#2c3e50") # Koyu lacivert/gri arka plan
+app.configure(bg="#2c3e50") 
 app.resizable(False, False) # Boyut sınırlandırması
 
 # Klavyeden Enter tuşuna basıldığında direkt arama yapsın
 app.bind('<Return>', lambda event: main())
 
-# Arama Kutusu (Modernleştirilmiş)
+
 cityEntry=Entry(app,justify="center",font=("Helvetica",16,"bold"),bg="#ecf0f1",fg="#2c3e50",borderwidth=0)
 cityEntry.pack(fill=BOTH,ipady=15,padx=25,pady=(30, 15))
 cityEntry.focus()
